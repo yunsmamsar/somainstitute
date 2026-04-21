@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ku" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>سیستەمی بەڕێوەبردنی نەخۆشخانە</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <div class="header-content">
+                <div class="hospital-icon">
+                    <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2" ry="2"></rect>
+                        <line x1="9" y1="9" x2="15" y2="9"></line>
+                        <line x1="9" y1="15" x2="15" y2="15"></line>
+                    </svg>
+                </div>
+                <h1>سیستەمی بەڕێوەبردنی نەخۆشخانە</h1>
+                <p class="subtitle">سیستەمی تۆمارکردنی زانیاری نەخۆشان</p>
+                <div class="doctor-name">
+                    <span class="doctor-label">دکتۆر:</span>
+                    <span class="doctor-value">گۆڤەند</span>
+                </div>
+            </div>
+        </header>
+
+        <div class="menu">
+            <div class="menu-buttons">
+                <button class="menu-btn active" onclick="showSection('dashboard')">داشبۆرد</button>
+                <button class="menu-btn" onclick="showSection('patients')">نەخۆشان</button>
+                <button class="menu-btn" onclick="showSection('appointments')">دەستنیشانکردن</button>
+                <button class="menu-btn" onclick="showSection('medical')">پشکنین</button>
+                <button class="menu-btn" onclick="showSection('settings')">ڕێکخستنەکان</button>
+            </div>
+        </div>
+
+        <div id="notification" class="notification"></div>
+
+        <!-- Dashboard Section -->
+        <div id="dashboard" class="content-section active">
+            <div class="stats">
+                <div class="stat-card">
+                    <div class="stat-number" id="totalPatients">0</div>
+                    <div class="stat-label">کۆی نەخۆشان</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalAppointments">0</div>
+                    <div class="stat-label">کۆی دەستنیشانکردن</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="totalTests">0</div>
+                    <div class="stat-label">کۆی پشکنینەکان</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="todayPatients">0</div>
+                    <div class="stat-label">نەخۆشانی ئەمڕۆ</div>
+                </div>
+            </div>
+
+            <div class="dashboard">
+                <div class="card">
+                    <h2>دوایین نەخۆشان</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ناو</th>
+                                <th>تەمەن</th>
+                                <th>جۆری خوێن</th>
+                                <th>رێکەوت</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recentPatients">
+                            <tr>
+                                <td colspan="4">هیچ نەخۆشێک نییە</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="card">
+                    <h2>دەستنیشانکردنەکانی ئەمڕۆ</h2>
+                    <table class="table">
+                        <thead>
+                            <tr>
+                                <th>ناوی نەخۆش</th>
+                                <th>کات</th>
+                                <th>دکتۆر</th>
+                                <th>بار</th>
+                            </tr>
+                        </thead>
+                        <tbody id="todayAppointments">
+                            <tr>
+                                <td colspan="4">هیچ دەستنیشانکردنێک نییە</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+
+        <!-- Patients Section -->
+        <div id="patients" class="content-section">
+            <div class="card">
+                <h2>زیادکردنی نەخۆشی نوێ</h2>
+                <form id="patientForm">
+                    <div class="form-group">
+                        <label for="patientName">ناوی نەخۆش</label>
+                        <input type="text" id="patientName" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAge">تەمەن</label>
+                        <input type="number" id="patientAge" min="0" max="150" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientBloodType">جۆری خوێن</label>
+                        <select id="patientBloodType" required>
+                            <option value="">هەڵبژێرە جۆری خوێن</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientAddress">ناونیشان</label>
+                        <textarea id="patientAddress" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="patientPhone">تەلەفۆن</label>
+                        <input type="tel" id="patientPhone">
+                    </div>
+                    <div class="form-group">
+                        <label for="patientEmail">ئیمەیل</label>
+                        <input type="email" id="patientEmail">
+                    </div>
+                    <button type="submit">زیادکردن</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>لیستی نەخۆشان</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>ناو</th>
+                            <th>تەمەن</th>
+                            <th>جۆری خوێن</th>
+                            <th>تەلەفۆن</th>
+                            <th>رێکەوت</th>
+                        </tr>
+                    </thead>
+                    <tbody id="patientsList">
+                        <tr>
+                            <td colspan="5">هیچ نەخۆشێک نییە</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Appointments Section -->
+        <div id="appointments" class="content-section">
+            <div class="card">
+                <h2>زیادکردنی دەستنیشانکردنی نوێ</h2>
+                <form id="appointmentForm">
+                    <div class="form-group">
+                        <label for="appointmentPatient">نەخۆش</label>
+                        <select id="appointmentPatient" required>
+                            <option value="">هەڵبژێرە نەخۆش</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDate">رێکەوت</label>
+                        <input type="date" id="appointmentDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentTime">کات</label>
+                        <input type="time" id="appointmentTime" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentDoctor">دکتۆر</label>
+                        <input type="text" id="appointmentDoctor" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentStatus">بار</label>
+                        <select id="appointmentStatus" required>
+                            <option value="scheduled">داخراو</option>
+                            <option value="completed">تەواوبوو</option>
+                            <option value="cancelled">هەڵوەشاوە</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="appointmentNotes">تێبینییەکان</label>
+                        <textarea id="appointmentNotes" rows="3"></textarea>
+                    </div>
+                    <button type="submit">زیادکردن</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>لیستی دەستنیشانکردنەکان</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>نەخۆش</th>
+                            <th>رێکەوت</th>
+                            <th>کات</th>
+                            <th>دکتۆر</th>
+                            <th>بار</th>
+                        </tr>
+                    </thead>
+                    <tbody id="appointmentsList">
+                        <tr>
+                            <td colspan="5">هیچ دەستنیشانکردنێک نییە</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Medical Tests Section -->
+        <div id="medical" class="content-section">
+            <div class="card">
+                <h2>زیادکردنی پشکنینی نوێ</h2>
+                <form id="testForm">
+                    <div class="form-group">
+                        <label for="testPatient">نەخۆش</label>
+                        <select id="testPatient" required>
+                            <option value="">هەڵبژێرە نەخۆش</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testType">جۆری پشکنین</label>
+                        <select id="testType" required>
+                            <option value="">هەڵبژێرە جۆری پشکنین</option>
+                            <option value="blood">پشکنینی خوێن</option>
+                            <option value="urine">پشکنینی میز</option>
+                            <option value="xray">تەشعیری X</option>
+                            <option value="ultrasound">سۆنۆگرافی</option>
+                            <option value="ecg">دڵپەیوەیی ECG</option>
+                            <option value="mri">سکانەری MRI</option>
+                            <option value="ct">سکانەری CT</option>
+                            <option value="blood_sugar">شەکری خوێن</option>
+                            <option value="cholesterol">کۆلێسترۆڵ</option>
+                            <option value="blood_pressure">فشاری خوێن</option>
+                            <option value="liver">کاری جگەر</option>
+                            <option value="kidney">کاری گورچیلە</option>
+                            <option value="thyroid">کاری تایرۆید</option>
+                            <option value="vitamin">ڤیتامینەکان</option>
+                            <option value="allergy">حەساسیەت</option>
+                            <option value="covid">تەستەی کۆڤید-١٩</option>
+                            <option value="hepatitis">هەپاتایت</option>
+                            <option value="hiv">تەستەی HIV</option>
+                            <option value="diabetes">شەکری</option>
+                            <option value="cancer">تەستەی شێرپەنجە</option>
+                            <option value="other">هیتر</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testBloodType">جۆری خوێن (ئەگەر پێویستە)</label>
+                        <select id="testBloodType">
+                            <option value="">هەڵبژێرە جۆری خوێن</option>
+                            <option value="A+">A+</option>
+                            <option value="A-">A-</option>
+                            <option value="B+">B+</option>
+                            <option value="B-">B-</option>
+                            <option value="AB+">AB+</option>
+                            <option value="AB-">AB-</option>
+                            <option value="O+">O+</option>
+                            <option value="O-">O-</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testDiseaseType">جۆری نەخۆشی</label>
+                        <select id="testDiseaseType">
+                            <option value="">هەڵبژێرە جۆری نەخۆشی</option>
+                            <option value="diabetes">شەکری</option>
+                            <option value="hypertension">فشاری بەرز</option>
+                            <option value="heart_disease">نەخۆشی دڵ</option>
+                            <option value="asthma">ئازمار</option>
+                            <option value="cancer">شێرپەنجە</option>
+                            <option value="kidney_disease">نەخۆشی گورچیلە</option>
+                            <option value="liver_disease">نەخۆشی جگەر</option>
+                            <option value="thyroid_disease">نەخۆشی تایرۆید</option>
+                            <option value="anemia">کەمخوێنی</option>
+                            <option value="arthritis">هەوکردنی جومگەکان</option>
+                            <option value="migraine">سەردەرد</option>
+                            <option value="depression">خەمۆکی</option>
+                            <option value="anxiety">دەنگۆیی</option>
+                            <option value="epilepsy">پەرکانی</option>
+                            <option value="parkinson">پارکینسۆن</option>
+                            <option value="alzheimer">ئەڵزایمەر</option>
+                            <option value="covid19">کۆڤید-١٩</option>
+                            <option value="flu">هەڵامەت</option>
+                            <option value="pneumonia">هەوکردنی سیەکان</option>
+                            <option value="tuberculosis">توبەرکولۆز</option>
+                            <option value="malaria">مالاریا</option>
+                            <option value="typhoid">تایفۆید</option>
+                            <option value="hepatitis_a">هەپاتایت A</option>
+                            <option value="hepatitis_b">هەپاتایت B</option>
+                            <option value="hepatitis_c">هەپاتایت C</option>
+                            <option value="hiv_aids">HIV/AIDS</option>
+                            <option value="dengue">دەنگی</option>
+                            <option value="cholera">کۆلێرا</option>
+                            <option value="leprosy">جوزام</option>
+                            <option value="measles">ئاورێژە</option>
+                            <option value="mumps">گووشت</option>
+                            <option value="rubella">سورەبەری ئەڵمانی</option>
+                            <option value="chickenpox">ئاور</option>
+                            <option value="shingles">هەڵامەت</option>
+                            <option value="herpes">هێرپیس</option>
+                            <option value="meningitis">هەوکردنی مێشک</option>
+                            <option value="encephalitis">هەوکردنی مێشک</option>
+                            <option value="gastroenteritis">هەوکردنی گەدەر و ڕیخۆڵە</option>
+                            <option value="ulcer">برینی گەدەر</option>
+                            <option value="gastritis">هەوکردنی گەدەر</option>
+                            <option value="ibs">ناڕێکییەتیی ڕیخۆڵە</option>
+                            <option value="crohn">نەخۆشی کرۆن</option>
+                            <option value="colitis">هەوکردنی کۆلۆن</option>
+                            <option value="gallstones">بەردی زەرداو</option>
+                            <option value="kidney_stones">بەردی گورچیلە</option>
+                            <option value="uti">هەوکردنی میزڵێ</option>
+                            <option value="prostate">نەخۆشی پرۆستات</option>
+                            <option value="osteoporosis">ئێسقامێنی ئێسک</option>
+                            <option value="osteomyelitis">هەوکردنی ئێسک</option>
+                            <option value="scoliosis">کەمئەندەییی بڕبڕە</option>
+                            <option value="hernia">هێرنیا</option>
+                            <option value="cataract">ئاوەتەی چاو</option>
+                            <option value="glaucoma">شاڵاوی چاو</option>
+                            <option value="macular">نەخۆشی ماکولا</option>
+                            <option value="retinopathy">نەخۆشی ڕیتنا</option>
+                            <option value="conjunctivitis">هەوکردنی چاو</option>
+                            <option value="sinusitis">هەوکردنی سینووس</option>
+                            <option value="tonsillitis">هەوکردنی گەروو</option>
+                            <option value="bronchitis">هەوکردنی بڕبڕە</option>
+                            <option value="emphysema">ئێمفیزێما</option>
+                            <option value="copd">COPD</option>
+                            <option value="sleep_apnea">کۆسەی خەو</option>
+                            <option value="psoriasis">پسۆریاسس</option>
+                            <option value="eczema">ئێزێما</option>
+                            <option value="acne">مێشک</option>
+                            <option value="rosacea">رۆزاسیا</option>
+                            <option value="vitiligo">ڤیتیلیگۆ</option>
+                            <option value="alopecia">ڕیشاڵبوونی قژ</option>
+                            <option value="fungal_infection">هەوکردنی قژچک</option>
+                            <option value="bacterial_infection">هەوکردنی بەکتریایی</option>
+                            <option value="viral_infection">هەوکردنی ڤایرۆسی</option>
+                            <option value="parasitic_infection">هەوکردنی پارازیت</option>
+                            <option value="autoimmune">نەخۆشی خۆکار</option>
+                            <option value="genetic">نەخۆشی بۆماوەیی</option>
+                            <option value="congenital">نەخۆشی لەدایکبوو</option>
+                            <option value="nutritional">نەخۆشی خۆراک</option>
+                            <option value="occupational">نەخۆشی کار</option>
+                            <option value="environmental">نەخۆشی ژینگە</option>
+                            <option value="mental_health">تەندروستی دەروونی</option>
+                            <option value="substance_abuse">ماددەی هۆشکەر</option>
+                            <option value="eating_disorder">نەخۆشی خواردن</option>
+                            <option value="sleep_disorder">نەخۆشی خەو</option>
+                            <option value="chronic_pain">ئازاری درێژخایەن</option>
+                            <option value="fatigue">بێهێزی</option>
+                            <option value="obesity">قەڵەوی</option>
+                            <option value="malnutrition">کەمخۆراک</option>
+                            <option value="dehydration">دەستکردنی ئاو</option>
+                            <option value="electrolyte">نەھەنگاوی ئەلێکترۆلیتی</option>
+                            <option value="metabolic">نەخۆشی مێتابۆلیک</option>
+                            <option value="endocrine">نەخۆشی ئێندۆکرین</option>
+                            <option value="immune">نەخۆشی بەرگری</option>
+                            <option value="lymphatic">نەخۆشی لیمف</option>
+                            <option value="blood_disorder">نەخۆشی خوێن</option>
+                            <option value="clotting">نەخۆشی لەخۆربوون</option>
+                            <option value="vascular">نەخۆشی خوێنبەر</option>
+                            <option value="circulatory">نەخۆشی سوڕانەوە</option>
+                            <option value="respiratory">نەخۆشی هەناسەدان</option>
+                            <option value="digestive">نەخۆشی هەضمکردن</option>
+                            <option value="urinary">نەخۆشی میز</option>
+                            <option value="reproductive">نەخۆشی زاوزێ</option>
+                            <option value="pregnancy">نەخۆشی سکپڕی</option>
+                            <option value="newborn">نەخۆشی منداڵی نوێ</option>
+                            <option value="pediatric">نەخۆشی منداڵان</option>
+                            <option value="geriatric">نەخۆشی پیران</option>
+                            <option value="sports">نەخۆشی وەرزشی</option>
+                            <option value="trauma">تروما</option>
+                            <option value="burn">سوتان</option>
+                            <option value="poisoning">ژەهراوی</option>
+                            <option value="overdose">زیادەڕۆیی</option>
+                            <option value="allergic_reaction">کاردانەوەی حەساسی</option>
+                            <option value="sepsis">سێپسس</option>
+                            <option value="shock">شۆک</option>
+                            <option value="coma">کۆما</option>
+                            <option value="stroke">جەڵتەی مێشک</option>
+                            <option value="heart_attack">جەڵتەی دڵ</option>
+                            <option value="cardiac_arrest">وەستانی دڵ</option>
+                            <option value="respiratory_failure">سەرەکەوتنی هەناسەدان</option>
+                            <option value="kidney_failure">سەرەکەوتنی گورچیلە</option>
+                            <option value="liver_failure">سەرەکەوتنی جگەر</option>
+                            <option value="multi_organ_failure">سەرەکەوتنی فرەئەندام</option>
+                            <option value="unknown">نەخۆشی نەزانراو</option>
+                            <option value="other">هیتر</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="testDate">رێکەتی پشکنین</label>
+                        <input type="date" id="testDate" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="testResult">ئەنجامی پشکنین</label>
+                        <textarea id="testResult" rows="4" required></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="testDoctor">دکتۆری پشکنین</label>
+                        <input type="text" id="testDoctor" required>
+                    </div>
+                    <button type="submit">زیادکردن</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>لیستی پشکنینەکان</h2>
+                <table class="table">
+                    <thead>
+                        <tr>
+                            <th>نەخۆش</th>
+                            <th>جۆری پشکنین</th>
+                            <th>جۆری خوێن</th>
+                            <th>جۆری نەخۆشی</th>
+                            <th>رێکەت</th>
+                            <th>دکتۆر</th>
+                            <th>ئەنجام</th>
+                        </tr>
+                    </thead>
+                    <tbody id="testsList">
+                        <tr>
+                            <td colspan="7">هیچ پشکنینێک نییە</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Settings Section -->
+        <div id="settings" class="content-section">
+            <div class="card">
+                <h2>ڕێکخستنەکانی سیستەم</h2>
+                <form id="settingsForm">
+                    <div class="form-group">
+                        <label for="systemName">ناوی سیستەم</label>
+                        <input type="text" id="systemName" value="سیستەمی بەڕێوەبردنی نەخۆشخانە">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalName">ناوی نەخۆشخانە</label>
+                        <input type="text" id="hospitalName" placeholder="ناوی نەخۆشخانە">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalAddress">ناونیشانی نەخۆشخانە</label>
+                        <textarea id="hospitalAddress" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalPhone">تەلەفۆنی نەخۆشخانە</label>
+                        <input type="tel" id="hospitalPhone" placeholder="+964 750 000 0000">
+                    </div>
+                    <div class="form-group">
+                        <label for="hospitalEmail">ئیمەیلی نەخۆشخانە</label>
+                        <input type="email" id="hospitalEmail" placeholder="hospital@example.com">
+                    </div>
+                    <button type="submit">پاشەکەوتکردن</button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>زانیاری سیستەم</h2>
+                <p><strong>وەشانی سیستەم:</strong> 1.0.0</p>
+                <p><strong>رێکەوتی داهاتن:</strong> 2026-01-27</p>
+                <p><strong>زمان:</strong> کوردی (سۆرانی)</p>
+                <p><strong>بنکەی دراوەکان:</strong> LocalStorage</p>
+            </div>
+        </div>
+    </div>
+
+
+</body>
+<script src="script.js"></script>
+
+</html>
